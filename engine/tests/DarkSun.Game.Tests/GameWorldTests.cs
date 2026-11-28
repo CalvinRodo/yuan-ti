@@ -50,11 +50,11 @@ public class GameWorldTests
     /// <paramref name="things"/> more of the thing stand along row 0.
     /// </summary>
     internal static GameWorld World(byte[]? flags = null, byte? size = null, int width = Width, int height = Height,
-        Action<Dictionary<(string, int), byte[]>>? more = null, int things = 0)
+        Action<Dictionary<(string, int), byte[]>>? more = null, int things = 0, string templar = "Templar", string torch = "Torch")
     {
         var resources = new Resources();
         more?.Invoke(resources.Data);
-        resources.Data[("RDFF", 100)] = CombatRecord(100, 3, 1, "Templar");
+        resources.Data[("RDFF", 100)] = CombatRecord(100, 3, 1, templar);
         if (size is { } s)
         {
             // A character record (type 4, 0x47 bytes) after the combat record, with the size at +0x3D.
@@ -72,7 +72,7 @@ public class GameWorldTests
         item[^1] = 0xFF;
         resources.Data[("RDFF", 200)] = item;
         var names = new byte[50];
-        System.Text.Encoding.Latin1.GetBytes("Torch").CopyTo(names, 25);
+        System.Text.Encoding.Latin1.GetBytes(torch).CopyTo(names, 25);
         resources.Data[("NAME", 1)] = names;
         RegionObject[] objects =
         [
@@ -519,6 +519,33 @@ public class GameWorldTests
         WorldObject made = Assert.Single(after.Objects, o => o.IsClone);
         Assert.Equal((new Cell(6, 6), true), (made.Cell, made.Index > fresh.Objects.Max(o => o.Index)));
         Assert.Equal(fresh.Objects.Count(), after.Objects.Count()); // one killed, one made
+    }
+
+    [Fact]
+    public void RestoreTakesObjectNamesFromTheCurrentGff()
+    {
+        GameWorld before = World();
+        RegionState state = before.Snapshot();
+        Assert.Equal(("Templar", "+1 Torch"), (before.First(-100)!.Name, before.First(-200)!.Name));
+
+        // The same region with the data renamed since the save (a mod, a translation).
+        GameWorld after = World(templar: "Arena Templar", torch: "Brand");
+        after.Restore(state);
+
+        Assert.Equal("Arena Templar", after.First(-100)!.Name);
+        Assert.Equal("+1 Brand", after.First(-200)!.Name);
+    }
+
+    [Fact]
+    public void RestoreKeepsTheSavedNameWhenTheGffNameIsEmpty()
+    {
+        GameWorld before = World();
+        RegionState state = before.Snapshot();
+
+        GameWorld after = World(templar: "");
+        after.Restore(state);
+
+        Assert.Equal("Templar", after.First(-100)!.Name);
     }
 
     [Fact]
