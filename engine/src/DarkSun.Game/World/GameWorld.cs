@@ -1159,7 +1159,11 @@ public sealed partial class GameWorld
                 Put(o.Index, obj);
             }
             obj.Id = o.Id;
-            obj.Name = o.Name;
+            // The name comes from the current GFF, not the save: a mod may have
+            // renamed the object since, and a save made before a translation
+            // still carries the old language.
+            string current = obj.Item is { } item ? Items.NameOf(item) : obj.Record?.Name ?? "";
+            obj.Name = current.Length > 0 ? current : o.Name;
             obj.Hidden = o.Hidden;
             obj.Allegiance = o.Allegiance;
             if (o.Vitals is { } vitals)
