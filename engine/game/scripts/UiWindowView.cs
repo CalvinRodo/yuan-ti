@@ -153,7 +153,7 @@ public partial class UiWindowView : Control
             var text = new Label
             {
                 Name = "Text",
-                Text = c.Text,
+                Text = Locale.Tr(c.Text),
                 Size = new Vector2(c.Width, c.Height),
                 HorizontalAlignment = c.Align.TextX switch
                 {
@@ -207,7 +207,7 @@ public partial class UiWindowView : Control
             button.AddChild(label);
             label.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         }
-        label.Text = text;
+        label.Text = Locale.Tr(text);
     }
 
     // -- finding controls ------------------------------------------------------------

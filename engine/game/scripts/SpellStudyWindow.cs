@@ -205,7 +205,7 @@ public partial class SpellStudyWindow : RetroScreen
             bool there = i < _shown.Count;
             back.Texture = there ? _listed : null;
             icon.Texture = there && Spellcasting.Get(_shown[i]) is { } s ? Art("ICON", s.Icon, 0) : null;
-            _slots[i].Slot.TooltipText = there ? $"{Session.SpellName(_shown[i])}\n{Session.SpellDescription(_shown[i])}" : "";
+            _slots[i].Slot.TooltipText = there ? Locale.Wrap($"{Locale.Decode(Session.SpellName(_shown[i]) ?? "")}\n{Locale.Decode(Session.SpellDescription(_shown[i]))}") : "";
         }
     }
 

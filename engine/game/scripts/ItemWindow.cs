@@ -144,7 +144,7 @@ public partial class ItemWindow : Control
         }
         if (type is not null && (type.Kind & ItemTypeFlags.Armor) != 0)
         {
-            Line(_details, $"AC BONUS:{type.ArmorClass + item.Record.Bonus}", Left, y);
+            Line(_details, $"{Locale.Tr("AC BONUS:")}{type.ArmorClass + item.Record.Bonus}", Left, y);
         }
 
         // A magic item's spell (or psionic power) as its icon, where the USE button is.
@@ -162,14 +162,14 @@ public partial class ItemWindow : Control
         }
 
         // INFO: who may use it.
-        Line(_users, "USEABLE BY:", Left, 11);
+        Line(_users, Locale.Tr("USEABLE BY:"), Left, 11);
         for (int i = 0; i < users.Count; i++)
         {
             Line(_users, users[i], Left, 19 + UsersLineHeight * i);
         }
         if (users.Count == 0)
         {
-            Line(_users, "NO ONE", Left, 19);
+            Line(_users, Locale.Tr("NO ONE"), Left, 19);
         }
         if (window.Button(InfoButton) is { } info)
         {

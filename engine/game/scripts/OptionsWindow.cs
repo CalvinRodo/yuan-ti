@@ -90,7 +90,7 @@ public partial class OptionsWindow : RetroScreen
         Rect2 bannerAt = _window.RectOf("BUTN", BannerButton);
         _window.Button(BannerButton)!.Visible = false;
         _window.Button(2057)!.Visible = false;
-        _window.AddChild(_ui.Banner("OPTIONS", bannerAt.Position));
+        _window.AddChild(_ui.Banner(Locale.Tr("OPTIONS"), bannerAt.Position));
 
         _slotNormal = _ui.Icon(SlotIcon);
         _slotSelected = _ui.Icon(SlotIcon, SelectedFrame);
@@ -123,7 +123,7 @@ public partial class OptionsWindow : RetroScreen
         // Down the right: the pages of options, the default keys, the list's pages, EXIT.
         _game = Button("GAME", 31, "Sound, display and play", () => ShowPage(keys: false));
         _keysButton = Button("KEYS", 45, "Change the keys", () => ShowPage(keys: true));
-        _defaults = Button("DEFAULTS", 59, "Every key back to its default", () =>
+        _defaults = Button(Locale.Tr("DEFAULTS"), 59, "Every key back to its default", () =>
         {
             Controls.ResetKeys();
             _waitingFor = null;
@@ -166,8 +166,8 @@ public partial class OptionsWindow : RetroScreen
 
     private void Explain(Control control, string help)
     {
-        control.MouseEntered += () => _status.Text = help;
-        control.MouseExited += () => _status.Text = _said;
+        control.MouseEntered += () => _status.Text = Locale.Tr(help);
+        control.MouseExited += () => _status.Text = Locale.Tr(_said);
     }
 
     // -- the options ------------------------------------------------------------------------
@@ -187,6 +187,9 @@ public partial class OptionsWindow : RetroScreen
         string[] rings = ["NONE", "CHOSEN", "ALL"], effects = ["ORIGINAL", "UPDATED", "MODERN"], lightings = ["OFF", "PIXEL", "SMOOTH"];
         return
         [
+            new("Language", () => Localizations.NameOf(string.IsNullOrEmpty(Settings.Language) ? Locale.Language : Settings.Language),
+                step => { Settings.Language = Localizations.Next(string.IsNullOrEmpty(Settings.Language) ? Locale.Language : Settings.Language, step); Settings.Save(); },
+                "The engine's own text; a new language shows after a restart"),
             Volume("Music volume", () => Settings.MusicVolume, v => Settings.MusicVolume = v, "Click: louder; right-click: softer"),
             new("Music device", () => DeviceNames[Array.IndexOf(Settings.MusicDevices, Settings.MusicDevice)],
                 step => { Settings.MusicDevice = Settings.MusicDevices[(Array.IndexOf(Settings.MusicDevices, Settings.MusicDevice) + step + DeviceNames.Length) % DeviceNames.Length]; Settings.Apply(); },
@@ -254,9 +257,9 @@ public partial class OptionsWindow : RetroScreen
 
     private void ShowAbout()
     {
-        _about.Text = _waitingFor is not null ? "Esc keeps the old key" : _keysPage ? "Click, then press the new key" : "Click: change. Right: back";
+        _about.Text = Locale.Tr(_waitingFor is not null ? "Esc keeps the old key" : _keysPage ? "Click, then press the new key" : "Click: change. Right: back");
         int row = _hovered >= 0 ? _hovered : _chosen;
-        _status.Text = _hovered >= 0 && row < _rows.Count ? _rows[row].Help : _said;
+        _status.Text = _hovered >= 0 && row < _rows.Count ? Locale.Tr(_rows[row].Help) : Locale.Tr(_said);
     }
 
     /// <summary>Change row <paramref name="row"/> a step (or, on KEYS, wait for its new key).</summary>
@@ -280,7 +283,7 @@ public partial class OptionsWindow : RetroScreen
     private void Say(string text)
     {
         _said = text.Length > 0 ? text : "Changes apply at once. O or Esc closes.";
-        _status.Text = _said;
+        _status.Text = Locale.Tr(_said);
     }
 
     private void Refresh()
@@ -293,11 +296,11 @@ public partial class OptionsWindow : RetroScreen
             bool chosen = row == _chosen;
             _slots[i].TextureNormal = chosen ? _slotSelected : _slotNormal;
             _slots[i].Disabled = r is null;
-            _names[i].Text = r?.Name ?? "";
+            _names[i].Text = r is null ? "" : Locale.Tr(r.Name);
             _names[i].Size = new Vector2(_slots[i].Size.X - valueWidth - 10, _names[i].Size.Y);
             _names[i].LabelSettings = GameFonts.Settings(chosen ? StoneUi.Yellow : StoneUi.Face);
             string value = r?.Value() ?? "";
-            _values[i].Text = value;
+            _values[i].Text = _keysPage ? value : Locale.Tr(value);
             _values[i].LabelSettings = GameFonts.Settings(value is "OFF" or "NONE" ? StoneUi.Dim : chosen ? StoneUi.Yellow : StoneUi.Face);
         }
         int pages = Math.Max(1, (_rows.Count + Slots - 1) / Slots);
@@ -305,8 +308,8 @@ public partial class OptionsWindow : RetroScreen
         _previous.Visible = _next.Visible = pages > 1;
         _previous.Disabled = _top == 0;
         _next.Disabled = _top + Slots >= _rows.Count;
-        StoneUi.SetText(_game, "GAME", !_keysPage);
-        StoneUi.SetText(_keysButton, "KEYS", _keysPage);
+        StoneUi.SetText(_game, Locale.Tr("GAME"), !_keysPage);
+        StoneUi.SetText(_keysButton, Locale.Tr("KEYS"), _keysPage);
         _defaults.Visible = _keysPage;
         ShowAbout();
     }
