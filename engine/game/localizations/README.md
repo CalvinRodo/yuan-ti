@@ -34,6 +34,13 @@ a mod; the engine ships no game text.
 | `codec` | `identity` (Latin text drawn as-is), `codec.json` (a file beside the manifest), or `auto` (default: use `codec.json` if present, else identity) |
 | `default` | the module used when nothing chooses one; English sets it |
 
+A codec is optional. Any glyph the game's 256-glyph font does not have is
+drawn with the bundled Unicode font (`fonts/NotoSans-Regular.ttf`, SIL OFL).
+A new language can therefore write plain Unicode in `strings.json` and omit
+`codec.json`; the fallback covers scripts the original font never had. Keep a
+codec for a language that reuses the game's glyph slots (as Russian does) when
+the authentic look matters.
+
 ## `strings.json`
 
 Keys are the English source text, values are the translation:
