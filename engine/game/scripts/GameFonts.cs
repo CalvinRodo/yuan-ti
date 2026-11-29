@@ -150,6 +150,12 @@ public static class GameFonts
         file.SetTextureImage(0, size, 0, image);
         file.SetCacheAscent(0, Size, Ascent);
         file.SetCacheDescent(0, Size, h - Ascent);
+        // Characters the game's 256 glyphs do not cover (a language without a
+        // codec, a name in another script) come from the bundled Unicode font.
+        if (UnicodeFonts.Load() is { } fallback)
+        {
+            file.Fallbacks = [fallback];
+        }
         return file;
     }
 

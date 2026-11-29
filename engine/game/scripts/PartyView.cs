@@ -278,7 +278,7 @@ public partial class PartyView : RetroScreen
                 Session.Roster.Save(c);
                 Session.Party.RemoveAt(_selected);
                 Session.SaveParty();
-                _frames.Resting = $"{c.Name.ToUpperInvariant()} IS ON DISK";
+                _frames.Resting = Locale.TrFormat("on_disk", c.Name.ToUpperInvariant());
                 Refresh();
                 break;
             case 3:
@@ -314,7 +314,7 @@ public partial class PartyView : RetroScreen
         {
             Session.SetLeader(slot);
             Session.SaveParty();
-            _frames.Resting = $"{Session.Party[slot].Name.ToUpperInvariant()} IS LEADER";
+            _frames.Resting = Locale.TrFormat("leader_line", Session.Party[slot].Name.ToUpperInvariant());
         }
         Refresh();
     }
@@ -326,7 +326,7 @@ public partial class PartyView : RetroScreen
             Character c = Session.Party[slot];
             c.ComputerControl = !c.ComputerControl;
             Session.SaveParty();
-            _frames.Resting = $"COMPUTER CONTROL IS {(c.ComputerControl ? "ON" : "OFF")}";
+            _frames.Resting = Locale.Tr(c.ComputerControl ? "computer_on" : "computer_off");
         }
         Refresh();
     }
@@ -357,7 +357,7 @@ public partial class PartyView : RetroScreen
     {
         Session.Roster.Save(c);
         Session.SaveParty();
-        _frames.Resting = $"{c.Name.ToUpperInvariant()} IS NOW A {Session.Rules.Class(k).Name.ToUpperInvariant()}";
+        _frames.Resting = Locale.TrFormat("now_class", c.Name.ToUpperInvariant(), Locale.Tr(Session.Rules.Class(k).Name.ToUpperInvariant()));
         Refresh();
     }
 

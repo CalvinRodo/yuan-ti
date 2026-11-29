@@ -238,6 +238,13 @@ public static class Settings
         set => Set("game", "box_select", value);
     }
 
+    /// <summary>The UI language module (<c>[ui] language</c>); empty means the module marked default.</summary>
+    public static string Language
+    {
+        get => Get("ui", "language", "");
+        set => Set("ui", "language", value);
+    }
+
     public static bool SkipIntro
     {
         get => Get("game", "skip_intro", false);

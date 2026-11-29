@@ -224,7 +224,9 @@ public partial class CharacterScreen
     }
 
     private string Tooltip(int number) =>
-        Session.SpellName(number) is { } name ? $"{name}\n{Session.SpellDescription(number)}" : $"Spell {number}";
+        Session.SpellName(number) is { } name
+            ? Locale.Wrap($"{Locale.Decode(name)}\n{Locale.Decode(Session.SpellDescription(number))}")
+            : $"Spell {number}";
 
     /// <summary>The spell levels the member can cast (a preserver-cleric has both kinds).</summary>
     private List<(SpellKind Kind, int Level)> SpellChoices(Character c) => [.. _magic.Levels(c)];
@@ -316,14 +318,14 @@ public partial class CharacterScreen
         {
             Fill([], []);
             _choiceButton.Visible = c.Disciplines.Count > 0;
-            SetTextButtons("PSIONIC", null);
-            _status.Text = "YOU CANNOT CAST SPELLS";
+            SetTextButtons(Locale.Tr("PSIONIC"), null);
+            _status.Text = Locale.Tr("YOU CANNOT CAST SPELLS");
             return;
         }
         _choice %= choices.Count;
         var (kind, level) = choices[_choice];
         _choiceButton.Visible = true;
-        SetTextButtons(kind == SpellKind.Wizard ? "MAGE" : "CLERIC", $"LEVEL {level}");
+        SetTextButtons(Locale.Tr(kind == SpellKind.Wizard ? "MAGE" : "CLERIC"), Locale.Tr("LEVEL") + $" {level}");
         var shown = _magic.Known(c, kind, level).Select(s => s.Number).ToList();
         Fill(shown, []);
         int left = _magic.CastsLeft(c, kind, level);
@@ -332,8 +334,9 @@ public partial class CharacterScreen
         {
             slot.Mark.Texture = cant ? SlotArtFrame(CantFrame) : null;
         }
-        _levelStatus = left == 0 ? "YOU NEED TO REST" : $"{left} LEVEL {level} SPELL{(left == 1 ? "" : "S")} TO CAST";
-        _status.Text = _pickedSpell is int picked ? $"CAST {Session.SpellName(picked)?.ToUpperInvariant()} ON?" : _levelStatus;
+        _levelStatus = left == 0 ? Locale.Tr("YOU NEED TO REST")
+            : $"{left} " + Locale.Tr("LEVEL") + $" {level} " + Locale.Tr(left == 1 ? "SPELL" : "SPELLS") + Locale.Tr(" TO CAST");
+        _status.Text = _pickedSpell is int picked ? Locale.Tr("CAST") + $" {Session.SpellName(picked)?.ToUpperInvariant()} " + Locale.Tr("ON?") : _levelStatus;
     }
 
     private void RefreshPowers(Character c)
@@ -342,17 +345,17 @@ public partial class CharacterScreen
         if (disciplines.Count == 0)
         {
             Fill([], []);
-            SetTextButtons("PSIONIC", null);
-            _status.Text = "CAN'T START THAT PSIONIC";
+            SetTextButtons(Locale.Tr("PSIONIC"), null);
+            _status.Text = Locale.Tr("CAN'T START THAT PSIONIC");
             return;
         }
         _choice %= disciplines.Count;
         Discipline d = disciplines[_choice];
-        SetTextButtons("PSIONIC", d switch
+        SetTextButtons(Locale.Tr("PSIONIC"), d switch
         {
-            Discipline.Psychokinesis => "KINET",
-            Discipline.Psychometabolism => "METAB",
-            _ => "TELEP",
+            Discipline.Psychokinesis => Locale.Tr("KINET"),
+            Discipline.Psychometabolism => Locale.Tr("METAB"),
+            _ => Locale.Tr("TELEP"),
         });
         Fill([.. c.Powers.Where(n => Spellcasting.Get(n)?.Discipline == d).Order()], []);
         bool cant = _magic.Psp(c) < Session.Rules.PowerCost || !FitToCast;
@@ -360,8 +363,8 @@ public partial class CharacterScreen
         {
             slot.Mark.Texture = cant ? SlotArtFrame(CantFrame) : null;
         }
-        _status.Text = _pickedSpell is int picked ? $"USE {Session.SpellName(picked)?.ToUpperInvariant()} ON?"
-            : $"PSI {_magic.Psp(c)}/{_magic.MaxPsp(c)}";
+        _status.Text = _pickedSpell is int picked ? Locale.Tr("USE") + $" {Session.SpellName(picked)?.ToUpperInvariant()} " + Locale.Tr("ON?")
+            : Locale.Tr("PSI") + $" {_magic.Psp(c)}/{_magic.MaxPsp(c)}";
     }
 
     /// <summary>Set the two text buttons: the kind, and the level or discipline (none: hidden).</summary>

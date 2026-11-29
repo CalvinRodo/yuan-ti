@@ -35,6 +35,34 @@ public partial class Main : Control
             ?? GameInstall.Locate([LoadConfiguredDirectory(), DevelopmentDirectory()]);
         string[] args = OS.GetCmdlineUserArgs();
 
+        if (args.Contains("--check-locales"))
+        {
+            // The UI language modules, without needing a game install.
+            int problems = 0;
+            if (Localizations.All.Count == 0)
+            {
+                GD.Print("locales: PROBLEM no modules under res://localizations");
+                problems++;
+            }
+            foreach (LocalizationModule m in Localizations.All)
+            {
+                bool table = Godot.FileAccess.FileExists($"res://localizations/{m.Id}/strings.json");
+                GD.Print($"locales: {m.Id} \"{m.Name}\" codec={m.Codec} default={m.Default} strings={table}");
+                if (!table)
+                {
+                    GD.Print($"locales: PROBLEM {m.Id} has no strings.json");
+                    problems++;
+                }
+            }
+            if (Localizations.Get("en") is null)
+            {
+                GD.Print("locales: PROBLEM no English fallback module");
+                problems++;
+            }
+            GD.Print($"locales: chosen {Locale.Language}, SAVE=\"{Locale.Get("SAVE")}\"");
+            GetTree().Quit(problems == 0 ? 0 : 1);
+            return;
+        }
         if (args.Contains("--check-help"))
         {
             // Every screen's key help, and any action no screen lists.

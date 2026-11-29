@@ -100,7 +100,7 @@ public partial class MainMenu : RetroScreen
 
         var mods = new LinkButton
         {
-            Text = Session.Mods.Mods.Count > 0 ? $"Mods ({Session.Mods.Mods.Count})" : "Mods",
+            Text = Session.Mods.Mods.Count > 0 ? $"{Locale.Tr("Mods")} ({Session.Mods.Mods.Count})" : Locale.Tr("Mods"),
             Underline = LinkButton.UnderlineMode.OnHover,
             FocusMode = FocusModeEnum.None,
         };
@@ -115,7 +115,7 @@ public partial class MainMenu : RetroScreen
         AddChild(layer);
         _options = new OptionsWindow();
         layer.AddChild(_options);
-        var options = new LinkButton { Text = "Options", Underline = LinkButton.UnderlineMode.OnHover, FocusMode = FocusModeEnum.None };
+        var options = new LinkButton { Text = Locale.Tr("Options"), Underline = LinkButton.UnderlineMode.OnHover, FocusMode = FocusModeEnum.None };
         GameFonts.Use(options, new Color(0.75f, 0.6f, 0.4f));
         options.Pressed += () => _options.Open();
         Canvas.AddChild(options);

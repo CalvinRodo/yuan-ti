@@ -81,7 +81,7 @@ public sealed class ViewCharacterText
         for (int i = 0; i < 6; i++)
         {
             _abilityNames[i] = Add(_root, new Vector2(Left, 40 + 7 * i), Values - Left, Yellow);
-            _abilityNames[i].Text = AbilityNames[i];
+            _abilityNames[i].Text = Locale.Tr(AbilityNames[i]);
             _abilities[i] = Add(_root, new Vector2(Values, 40 + 7 * i), 30, Yellow);
         }
         _looks = Add(_root, new Vector2(Left, 86), 134, Yellow);
@@ -143,14 +143,14 @@ public sealed class ViewCharacterText
         var levels = cc.Levels(c);
         List<ClassLevel> parts =
         [
-            .. c.Former.Select(f => new ClassLevel(SheetName(f.Class), f.Level, ClassColour(f.Class, c.Sphere))),
-            .. c.Classes.Select((k, n) => new ClassLevel(SheetName(k), levels[n], ClassColour(k, c.Sphere))),
+            .. c.Former.Select(f => new ClassLevel(Locale.Tr(SheetName(f.Class).ToUpperInvariant()), f.Level, ClassColour(f.Class, c.Sphere))),
+            .. c.Classes.Select((k, n) => new ClassLevel(Locale.Tr(SheetName(k).ToUpperInvariant()), levels[n], ClassColour(k, c.Sphere))),
         ];
         return new CharacterDetailsView(
             c.Name,
             [.. Enumerable.Range(0, 6).Select(i => cc.Adjusted(c, (Ability)i))],
-            $"{c.Gender.ToString().ToUpperInvariant()} {rules.Race(c.Race).Name.ToUpperInvariant()}",
-            string.Concat(c.Alignment.ToString().Select((ch, i) => i > 0 && char.IsUpper(ch) ? " " + ch : ch.ToString())).ToUpperInvariant(),
+            $"{Locale.Tr(c.Gender.ToString().ToUpperInvariant())} {Locale.Tr(rules.Race(c.Race).Name.ToUpperInvariant())}",
+            Locale.Tr(string.Concat(c.Alignment.ToString().Select((ch, i) => i > 0 && char.IsUpper(ch) ? " " + ch : ch.ToString())).ToUpperInvariant()),
             string.Join("/", c.Former.Select(f => rules.Class(f.Class).Name).Concat(c.Classes.Select(k => rules.Class(k).Name))),
             string.Join("/", c.Former.Select(f => f.Level).Concat(cc.Levels(c))),
             c.Experience, cc.NextLevelExperience(c), c.Hp, c.Hp, Math.Max(0, psp - c.PspSpent), psp,
@@ -183,8 +183,8 @@ public sealed class ViewCharacterText
         {
             l.Visible = c is not null;
         }
-        _hpName.Text = "HP:";
-        _pspName.Text = "PSI:";
+        _hpName.Text = Locale.Tr("HP:");
+        _pspName.Text = Locale.Tr("PSI:");
         for (int i = 0; i < 6; i++)
         {
             _abilities[i].Text = c is null ? "" : $"{c.Abilities[i]}";
@@ -193,11 +193,11 @@ public sealed class ViewCharacterText
         _alignment.Text = c?.Alignment ?? "";
         Fill(_classes, c?.Parts.Select(p => (p.Name, p.Colour)));
         Fill(_levels, c?.Parts.Select(p => (p.Level.ToString(), p.Colour)));
-        _experience.Text = c is null ? "" : $"EXP:{c.Experience}" + (c.NextLevel is int next ? $" ({next})" : "");
+        _experience.Text = c is null ? "" : $"{Locale.Tr("EXP:")}{c.Experience}" + (c.NextLevel is int next ? $" ({next})" : "");
         _hp.Text = c is null ? "" : $"{c.Hp}/{c.MaxHp}";
         _psp.Text = c is null ? "" : $"{c.Psp}/{c.MaxPsp}";
-        _armour.Text = c is null ? "" : $"AC:{c.ArmorClass,3}";
-        _damage.Text = c is null ? "" : $"DAM: {c.Damage}";
+        _armour.Text = c is null ? "" : $"{Locale.Tr("AC:")}{c.ArmorClass,3}";
+        _damage.Text = c is null ? "" : $"{Locale.Tr("DAM:")} {c.Damage}";
     }
 
     /// <summary>The readied weapons' pictures (null: an empty slot), in <see cref="ReadiedSlots"/>' order.</summary>
