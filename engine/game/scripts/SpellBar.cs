@@ -132,16 +132,16 @@ public partial class SpellBar : RetroScreen
 
     private Rect2 CellRect(int line, int column) => new(CellsLeft + column * Cell, HeaderHeight + 2 + line * RowHeight, Cell, Cell);
 
-    private int ButtonsWidth => Measure("SPELLS") + 6 + 1 + 9;
+    private int ButtonsWidth => Measure(Locale.Tr("SPELLS")) + 6 + 1 + 9;
 
     /// <summary>The header's buttons: SPELLS and X.</summary>
     private List<(string Text, Rect2I Rect, Action Pressed)> Buttons()
     {
         int w = PanelWidth;
-        int spells = Measure("SPELLS") + 6;
+        int spells = Measure(Locale.Tr("SPELLS")) + 6;
         return
         [
-            ("SPELLS", new Rect2I(w - 3 - 9 - 1 - spells, 2, spells, 11), () =>
+            (Locale.Tr("SPELLS"), new Rect2I(w - 3 - 9 - 1 - spells, 2, spells, 11), () =>
             {
                 Close();
                 OpenSpells?.Invoke();

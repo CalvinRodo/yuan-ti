@@ -519,6 +519,23 @@ Decoded images and palettes are cached for the session
 (`Session.Assets`), with one texture per frame and palette, so returning to a
 region or screen doesn't decode again.
 
+## UI languages
+
+The engine's own text (what `DSUN.EXE` supplied: menus, tooltips, labels) comes
+from a language module under `game/localizations/<id>/`: a `locale.json`
+manifest and a `strings.json` table keyed by the English source text. English
+(`en`) is the fallback and ships with the engine; a new language is a folder,
+not an engine change. `DARKSUN_LANG=de` picks a module, Options › Language
+saves the choice (`[ui] language` in `settings.cfg`), and a module with
+`"default": true` is used when nothing chooses one. Text drawn with the game
+font may need a codec (`codec.json`) when the font's Latin codes are
+repurposed; Latin-script languages need none. Game text itself (GFF, scripts,
+fonts, artwork) belongs to the game folder or a mod, not to this table.
+
+`engine/tools/localize.py` creates a module from `en`, lists untranslated keys,
+writes translation batches and checks key sets and placeholders; `-- --check-locales`
+lists the modules the engine found. See `game/localizations/README.md`.
+
 ## Characters
 
 Create Characters (C) opens the View Character screen (`WIND` 11500 over

@@ -136,8 +136,8 @@ public partial class GameMenu : RetroScreen
         {
             return;
         }
-        b.TooltipText = name;
-        b.MouseEntered += () => status.Text = name;
+        b.TooltipText = Locale.Plain(name);
+        b.MouseEntered += () => status.Text = Locale.Tr(name);
         b.MouseExited += () => status.Text = "";
         b.Pressed += pressed;
     }
@@ -200,7 +200,7 @@ public partial class GameMenu : RetroScreen
         On(_preferences, s, HarderButton, "GAME DIFFICULTY", () => Change(() => Settings.Difficulty++));
         On(_preferences, s, EasierButton, "GAME DIFFICULTY", () => Change(() => Settings.Difficulty--));
         On(_preferences, s, AnimationsToggle, "ANIMATIONS ON/OFF", () => Change(() => Settings.Animations = !Settings.Animations));
-        On(_preferences, s, AboutButton, "ABOUT", () => _preferencesStatus.Text = "SHATTERED LANDS (c) SSI 1993");
+        On(_preferences, s, AboutButton, "ABOUT", () => _preferencesStatus.Text = Locale.Tr("SHATTERED LANDS (c) SSI 1993"));
         On(_preferences, s, MenuButton, "GAME MENU", ShowMenu);
         On(_preferences, s, ReturnButton, "RETURN TO GAME", Close);
         foreach (int n in new[] { MusicToggle, SoundToggle, AnimationsToggle })
@@ -281,11 +281,11 @@ public partial class GameMenu : RetroScreen
     private void Ask(string title, params (string Text, Action Then)[] choices)
     {
         Show(_ask);
-        _askTitle.Text = title;
+        _askTitle.Text = Locale.Tr(title);
         for (int i = 0; i < 3; i++)
         {
             bool there = i < choices.Length;
-            _askChoices[i].Text = there ? choices[i].Text : "";
+            _askChoices[i].Text = there ? Locale.Tr(choices[i].Text) : "";
             _askActions[i] = there ? choices[i].Then : null;
             _ask.Button(14001 + i)!.Visible = there;
         }
@@ -345,7 +345,7 @@ public partial class GameMenu : RetroScreen
         _preferences.Button(AnimationsToggle)!.SetPressedNoSignal(Settings.Animations);
         _musicBar.Size = new Vector2(((Control)_musicBar.GetParent()).Size.X * Settings.MusicVolume, _musicBar.Size.Y);
         _soundBar.Size = new Vector2(((Control)_soundBar.GetParent()).Size.X * Settings.SoundVolume, _soundBar.Size.Y);
-        _difficulty.Text = Difficulties[Settings.Difficulty];
+        _difficulty.Text = Locale.Tr(Difficulties[Settings.Difficulty]);
     }
 
     public override void _Input(InputEvent e)

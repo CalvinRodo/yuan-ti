@@ -276,7 +276,7 @@ public partial class CharacterGenView : RetroScreen
         _classNames.Text = d.Classes.ToUpperInvariant();
         _levels.Text = d.Levels;
         _experience.Text = $"EXP:{d.Experience}" + (d.NextLevel is int next ? $" ({next})" : "");
-        _fighting.Text = $"AC:{d.ArmorClass,3} DAM: {d.Damage}";
+        _fighting.Text = $"{Locale.Tr("AC:")}{d.ArmorClass,3} {Locale.Tr("DAM:")} {d.Damage}";
         _hp.Text = $"{d.Hp,3}/{d.MaxHp}";
         _psp.Text = $"{d.Psp,3}/{d.MaxPsp}";
         BuildPowers();
@@ -297,7 +297,7 @@ public partial class CharacterGenView : RetroScreen
         }
         _powers.AddChild(list);
         // The heading, black with a rose shadow (colours 254 and 60), centred at the parchment's top.
-        Label heading = Text(0, 6, 110, spheres ? "CLERICAL SPHERE" : "PSI DISCIPLINES", parent: false);
+        Label heading = Text(0, 6, 110, Locale.Tr(spheres ? "CLERICAL SPHERE" : "PSI DISCIPLINES"), parent: false);
         heading.LabelSettings = GameFonts.Settings(Colors.Black, shadow: Color.Color8(164, 112, 112));
         heading.HorizontalAlignment = HorizontalAlignment.Center;
         _powers.AddChild(heading);

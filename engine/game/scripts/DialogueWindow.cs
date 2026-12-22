@@ -294,7 +294,7 @@ public partial class DialogueWindow : Control
 
         _choices = _dialogue.Prompt switch
         {
-            GplYesNoPrompt => [("Yes", 1), ("No", 0)],
+            GplYesNoPrompt => [(Locale.Get("yes"), 1), (Locale.Get("no"), 0)],
             GplMenuPrompt menu => [.. menu.Options.Select((o, i) => (o.Text.TrimEnd(), i, o.Enabled)).Where(o => o.Enabled).Select(o => (o.Item1, o.i))],
             _ => [],
         };
@@ -312,8 +312,8 @@ public partial class DialogueWindow : Control
         }
         _title.Text = _dialogue.Prompt switch
         {
-            GplYesNoPrompt => "ANSWER YES OR NO",
-            GplMenuPrompt menu => menu.Title.Trim().ToUpperInvariant(),
+            GplYesNoPrompt => Locale.Get("answer_yes_no"),
+            GplMenuPrompt menu => Locale.Upper(menu.Title.Trim()),
             _ => "",
         };
         if (_choices.Count == 0 || cleared || _dialogue.Text.Count != _textCount)
